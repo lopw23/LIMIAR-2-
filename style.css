@@ -1,0 +1,371 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #000;
+  color: #e0e0e0;
+  font-family: "Times New Roman", serif;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#app {
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+}
+
+#texto {
+  font-size: 22px;
+  margin-bottom: 20px;
+  cursor: default;
+}
+
+#texto::selection {
+  background: transparent;
+  text-shadow: 0 0 8px white;
+}
+
+input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #444;
+  color: white;
+  font-size: 18px;
+  text-align: center;
+  width: 100%;
+  outline: none;
+  font-family: "Times New Roman", serif;
+}
+
+button {
+  background: none;
+  border: 1px solid #444;
+  color: white;
+  padding: 10px;
+  margin: 6px;
+  cursor: pointer;
+  font-family: "Times New Roman", serif;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  text-shadow: 0 0 10px white;
+  border-color: white;
+}
+
+button[data-tipo="sangue"]:hover {
+  text-shadow: 0 0 10px #ff0000;
+  border-color: #ff0000;
+  color: #ff4444;
+}
+
+button[data-tipo="morte"]:hover {
+  text-shadow: 0 0 10px #888;
+  border-color: #888;
+  color: #aaa;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============ SANGUE ============ */
+#sangue-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#sangue-overlay.ativo {
+  animation: pulsarFundo 1.2s ease-in-out infinite;
+}
+
+@keyframes pulsarFundo {
+  0%   { background: #0a0000; }
+  50%  { background: #3a0000; }
+  100% { background: #0a0000; }
+}
+
+#veias {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+.veia {
+  fill: none;
+  stroke: #8b0000;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px #ff0000);
+}
+
+#sangue-overlay.ativo .veia {
+  animation: veiaAparecer 2s ease forwards, veiaPulsar 1.2s ease-in-out 2s infinite;
+}
+
+.v1  { animation-delay: 0.0s, 2.0s !important; }
+.v2  { animation-delay: 0.2s, 2.2s !important; }
+.v3  { animation-delay: 0.4s, 2.4s !important; }
+.v4  { animation-delay: 0.6s, 2.6s !important; }
+.v5  { animation-delay: 0.1s, 2.1s !important; }
+.v6  { animation-delay: 0.3s, 2.3s !important; }
+.v7  { animation-delay: 0.5s, 2.5s !important; }
+.v8  { animation-delay: 0.7s, 2.7s !important; }
+.v9  { animation-delay: 0.8s, 2.8s !important; }
+.v10 { animation-delay: 0.15s, 2.15s !important; }
+.v11 { animation-delay: 0.35s, 2.35s !important; }
+.v12 { animation-delay: 0.55s, 2.55s !important; }
+
+@keyframes veiaAparecer {
+  from { opacity: 0; }
+  to   { opacity: 0.7; }
+}
+
+@keyframes veiaPulsar {
+  0%   { opacity: 0.4; filter: drop-shadow(0 0 2px #ff0000); }
+  50%  { opacity: 0.9; filter: drop-shadow(0 0 12px #ff0000) drop-shadow(0 0 25px #aa0000); }
+  100% { opacity: 0.4; filter: drop-shadow(0 0 2px #ff0000); }
+}
+
+#sangue-texto {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  padding: 30px;
+  text-align: center;
+  opacity: 0;
+}
+
+#sangue-overlay.ativo #sangue-texto {
+  animation: fadeIn 3s ease 2.5s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#sangue-texto p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #cc0000;
+  margin-bottom: 18px;
+  text-shadow: 0 0 8px #ff0000, 0 0 20px #990000;
+  opacity: 0;
+}
+
+#sangue-overlay.ativo #sangue-texto p:nth-child(1) { animation: paragFade 1.5s ease 3s forwards; }
+#sangue-overlay.ativo #sangue-texto p:nth-child(2) { animation: paragFade 1.5s ease 5s forwards; }
+#sangue-overlay.ativo #sangue-texto p:nth-child(3) { animation: paragFade 1.5s ease 7.5s forwards; }
+#sangue-overlay.ativo #sangue-texto p:nth-child(4) { animation: paragFade 1.5s ease 10s forwards; }
+#sangue-overlay.ativo #sangue-texto p:nth-child(5) { animation: paragFade 1.5s ease 12.5s forwards; }
+#sangue-overlay.ativo #sangue-texto p.pacto { animation: paragFade 2s ease 15s forwards; }
+
+@keyframes paragFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+#sangue-texto .pacto {
+  font-size: 22px;
+  color: #ff0000;
+  font-weight: bold;
+  text-shadow: 0 0 15px #ff0000, 0 0 30px #cc0000;
+}
+
+#pacto-resposta {
+  margin-top: 30px;
+  opacity: 0;
+}
+
+#pacto-resposta.visivel {
+  display: block !important;
+  animation: fadeIn 2s ease forwards;
+}
+
+#pacto-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #660000;
+  color: #ff0000;
+  font-size: 20px;
+  font-family: "Times New Roman", serif;
+  text-align: center;
+  width: 200px;
+  outline: none;
+  letter-spacing: 3px;
+  caret-color: #ff0000;
+}
+
+#pacto-input::placeholder { color: #440000; }
+
+#sangue-overlay::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(80,0,0,0.4) 70%, rgba(30,0,0,0.8) 100%);
+  
+  pointer-events: none;
+}
+
+#sangue-overlay.pacto-aceito {
+  animation: pactoAceito 3s ease forwards !important;
+}
+
+@keyframes pactoAceito {
+  0%   { background: #3a0000; }
+  30%  { background: #ff0000; }
+  50%  { background: #ffffff; }
+  70%  { background: #ff0000; }
+  100% { background: #000; opacity: 0; }
+}
+
+#sangue-overlay.pacto-aceito #sangue-texto {
+  animation: textoSumir 2s ease forwards !important;
+}
+
+@keyframes textoSumir {
+  to { opacity: 0; transform: scale(1.1); }
+}
+
+/* ============ MORTE ============ */
+#morte-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: #ffffff;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+#lodo-canvas,
+#vortice-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none;
+}
+
+#lodo-canvas    { z-index: 2; }
+#vortice-canvas { z-index: 4; }
+
+#morte-texto {
+  position: relative;
+  z-index: 3;
+  max-width: 550px;
+  padding: 30px;
+  text-align: center;
+}
+
+#morte-texto p {
+  font-size: 19px;
+  line-height: 1.9;
+  color: #ffffff;
+  margin-bottom: 14px;
+  text-shadow: 0 0 6px rgba(255,255,255,0.3);
+  opacity: 0;
+}
+
+#morte-texto.ativo p:nth-child(1)  { animation: mFade 1.5s ease 0.5s forwards; }
+#morte-texto.ativo p:nth-child(2)  { animation: mFade 1.5s ease 2.5s forwards; }
+#morte-texto.ativo p:nth-child(3)  { animation: mFade 1.5s ease 4.5s forwards; }
+#morte-texto.ativo p:nth-child(4)  { animation: mFade 1.5s ease 6s forwards; }
+#morte-texto.ativo p:nth-child(5)  { animation: mFade 1.5s ease 8s forwards; }
+#morte-texto.ativo p:nth-child(6)  { animation: mFade 1.5s ease 9.5s forwards; }
+#morte-texto.ativo p:nth-child(7)  { animation: mFade 1.5s ease 11s forwards; }
+#morte-texto.ativo p:nth-child(8)  { animation: mFade 1.5s ease 13s forwards; }
+#morte-texto.ativo p:nth-child(9)  { animation: mFade 1.5s ease 14.5s forwards; }
+#morte-texto.ativo p.espiral-pergunta { animation: mFade 2s ease 16.5s forwards; }
+
+@keyframes mFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.espiral-pergunta {
+  font-size: 22px !important;
+  font-weight: bold;
+  text-shadow: 0 0 15px rgba(255,255,255,0.6) !important;
+}
+
+#espiral-resposta {
+  margin-top: 30px;
+  opacity: 0;
+}
+
+#espiral-resposta.visivel {
+  display: block !important;
+  animation: fadeIn 2s ease forwards;
+}
+
+#espiral-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #444;
+  color: #fff;
+  font-size: 20px;
+  font-family: "Times New Roman", serif;
+  text-align: center;
+  width: 200px;
+  outline: none;
+  letter-spacing: 3px;
+  caret-color: #fff;
+}
+
+#espiral-input::placeholder { color: #555; }
+
+/* ============ PRÓXIMO ENIGMA ============ */
+#proximo-enigma {
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  opacity: 0;
+}
+
+#proximo-enigma.visivel {
+  display: block !important;
+  animation: fadeIn 3s ease forwards;
+}
+
+#enigma-texto {
+  font-size: 22px;
+  margin-bottom: 20px;
+  white-space: pre-line;
+}
+
+/* FINAL */
+#final {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#final img { max-width: 70%; }
+
+/* SHAKE */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>LIMIAR</title>
+  <meta name="description" content="Nem todos atravessam.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app">
+    <p id="texto" data-resposta="limiar">Nem todos atravessam.</p>
+    <input id="input" type="text" autocomplete="off" placeholder="">
+    <div id="opcoes" class="hidden">
+      <button data-tipo="sangue">Sangue</button>
+      <button data-tipo="energia">Energia</button>
+      <button data-tipo="conhecimento">Conhecimento</button>
+      <button data-tipo="morte">Morte</button>
+    </div>
+  </div>
+
+  <div id="sangue-overlay" class="hidden">
+    <svg id="veias" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+      <path class="veia v1" d="M0,200 Q250,180 500,250 T1000,200"/>
+      <path class="veia v2" d="M0,400 Q200,350 400,420 T800,380 T1000,400"/>
+      <path class="veia v3" d="M0,600 Q300,650 500,580 T1000,620"/>
+      <path class="veia v4" d="M0,800 Q250,750 500,820 T1000,780"/>
+      <path class="veia v5" d="M200,0 Q180,250 250,500 T200,1000"/>
+      <path class="veia v6" d="M500,0 Q520,200 480,500 T500,1000"/>
+      <path class="veia v7" d="M800,0 Q780,300 820,500 T800,1000"/>
+      <path class="veia v8" d="M0,100 Q400,300 600,150 T1000,300"/>
+      <path class="veia v9" d="M0,900 Q350,850 600,920 T1000,880"/>
+      <path class="veia v10" d="M100,0 Q150,400 100,600 T150,1000"/>
+      <path class="veia v11" d="M900,0 Q880,350 920,600 T900,1000"/>
+      <path class="veia v12" d="M0,500 Q250,450 500,520 T750,480 T1000,500"/>
+    </svg>
+    <div id="sangue-texto">
+      <p>Eu conheço você. Conheço seus sentimentos antes mesmo de você aceitá-los. Conheço seus desejos, mesmo aqueles que você chama de erro.</p>
+      <p>Eu sei o que você quer. Sei o que você não quer. Sei o que você faria se ninguém estivesse olhando.</p>
+      <p>Seu coração acelera quando imagina. Seu corpo responde antes da sua razão. Você sente culpa… mas continua desejando.</p>
+      <p>Não minta. Eu sou o sangue que corre em você.</p>
+      <p>Você acha que resiste, mas já decidiu. A dúvida é apenas o intervalo entre a vontade e a ação.</p>
+      <p class="pacto">Então me diga… o que você acha de fazer um pacto?</p>
+      <div id="pacto-resposta" class="hidden">
+        <input id="pacto-input" type="text" autocomplete="off" placeholder="_" spellcheck="false">
+      </div>
+    </div>
+  </div>
+
+  <div id="morte-overlay" class="hidden">
+    <canvas id="lodo-canvas"></canvas>
+    <div id="morte-texto" class="hidden">
+      <p>Eu estive aqui antes de você chegar.</p>
+      <p>Estarei aqui quando tudo o que você conhece tiver acabado.</p>
+      <p>Não sou pressa, nem castigo.</p>
+      <p>Sou o fim que observa em silêncio.</p>
+      <p>Cada passo que você deu, cada escolha que evitou,</p>
+      <p>tudo gira, retorna, se repete.</p>
+      <p>Nada escapa da espiral.</p>
+      <p>Não há dor no fim.</p>
+      <p>Há apenas aceitação.</p>
+      <p class="espiral-pergunta">Você quer fazer parte da espiral?</p>
+      <div id="espiral-resposta" class="hidden">
+        <input id="espiral-input" type="text" autocomplete="off" placeholder="_" spellcheck="false">
+      </div>
+    </div>
+    <canvas id="vortice-canvas" class="hidden"></canvas>
+  </div>
+
+  <div id="proximo-enigma" class="hidden">
+    <p id="enigma-texto"></p>
+    <input id="enigma-input" type="text" autocomplete="off" placeholder="">
+  </div>
+
+  <div id="final" class="hidden">
+    <img id="simbolo" src="limiar.png" alt="LIMIAR">
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
